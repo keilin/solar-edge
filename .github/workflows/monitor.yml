@@ -42,9 +42,18 @@ jobs:
           }
           gh api "repos/$GH_REPO/actions/secrets/public-key" >/dev/null
           save_rotated_token() {
+            status=$?
             if test -s /tmp/solaredge_refresh_token; then
-              gh secret set SOLAREDGE_REFRESH_TOKEN --body "$(cat /tmp/solaredge_refresh_token)"
+              echo "Persisting rotated SolarEdge refresh token"
+              if ! gh secret set SOLAREDGE_REFRESH_TOKEN --body "$(cat /tmp/solaredge_refresh_token)"; then
+                echo "ERROR: failed to persist rotated SolarEdge refresh token" >&2
+                exit 1
+              fi
+              echo "Rotated SolarEdge refresh token persisted"
+            else
+              echo "No rotated SolarEdge refresh token was returned"
             fi
+            exit "$status"
           }
           trap save_rotated_token EXIT
           python -m app.main
