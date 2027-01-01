@@ -10,6 +10,11 @@ def _refresh_completed_months(client, store, today):
     start_day = date(today.year, 1, 1)
     end_day = current_month - timedelta(days=1)
 
+    # On January 1 there are no completed months in the current year.
+    # Avoid requesting an invalid range that starts after it ends.
+    if end_day < start_day:
+        return []
+
     result = client.monthly_energy(start_day.isoformat(), end_day.isoformat())
     values = result.get("values", []) if isinstance(result, dict) else []
     refreshed = []
