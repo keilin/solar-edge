@@ -3669,3 +3669,5 @@ date,period,energy_kwh,source
 2026-12-29,day,1.627,solaredge
 2026-12-30,day,2.949,solaredge
 2026-12-31,day,4.808,solaredge
+2027-01-01,day,3.088,solaredge
+2027-01,month,3.088,solaredge
